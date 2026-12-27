@@ -16,7 +16,5 @@
 void compute_coulomb_cuda(double *fx, double *fy, double *fz, double *en,
                           const double *rx, const double *ry, const double *rz,
                           const double *qc, const std::size_t natom);
-void compute_coulomb_cuda(double4 *fxyzen, const double4 *xyzq,
-                          const std::size_t natom);
 
 #endif

@@ -65,13 +65,11 @@ template class device_vector<float4>;
 template class device_vector<long long int>;
 template class device_vector<longlong2>;
 template class device_vector<longlong3>;
-template class device_vector<longlong4>;
 template class device_vector<unsigned long long int>;
 template class device_vector<std::size_t>;
 template class device_vector<double>;
 template class device_vector<double2>;
 template class device_vector<double3>;
-template class device_vector<double4>;
 template class device_vector<atom_packet>;
 
 #endif

@@ -4,6 +4,6 @@ add_library(utils
   ${GLST_SOURCE_DIR}/utils/utils.cpp
 )
 set_target_properties(utils PROPERTIES
-  CUDA_ARCHITECTURES "60;70;80"
+  CUDA_ARCHITECTURES "${GLST_CUDA_ARCHITECTURES}"
 )
 target_include_directories(utils PUBLIC ${GLST_SOURCE_DIR}/utils)

@@ -77,13 +77,11 @@ template class cuda_container<float4>;
 template class cuda_container<long long int>;
 template class cuda_container<longlong2>;
 template class cuda_container<longlong3>;
-template class cuda_container<longlong4>;
 template class cuda_container<unsigned long long int>;
 template class cuda_container<std::size_t>;
 template class cuda_container<double>;
 template class cuda_container<double2>;
 template class cuda_container<double3>;
-template class cuda_container<double4>;
 template class cuda_container<atom_packet>;
 
 #endif
