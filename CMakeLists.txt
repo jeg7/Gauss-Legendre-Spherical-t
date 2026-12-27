@@ -29,7 +29,7 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
 
   # CUDA 13 removed the architectures older than Turing (compute capability
   # 7.5), so the default list depends on the toolkit.
-  if(CMAKE_CUDA_COMPILAR_VERSION VERSION_LESS 13)
+  if(CMAKE_CUDA_COMPILER_VERSION VERSION_LESS 13)
     set(GLST_CUDA_ARCHITECTURES_DEFAULT "60;70;80;90")
   else()
     set(GLST_CUDA_ARCHITECTURES_DEFAULT "75;80;90")
