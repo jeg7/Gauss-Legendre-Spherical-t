@@ -1,3 +1,41 @@
+# Builds test/<name>.cu as a test harness executable and registers it with
+# CTest. GLST_TEST_SOURCE_DIR gives the harness the repository root, so that a
+# failure names its file relative to it. The test runs in the repository root,
+# because the cubature reads its t-design files from SS31-Mar-2016/ relative to
+# the working directory.
+function(glst_add_test name)
+  add_executable(${name}
+    ${GLST_SOURCE_DIR}/test/${name}.cu
+  )
+  target_compile_definitions(${name} PRIVATE
+    GLST_TEST_SOURCE_DIR="${GLST_SOURCE_DIR}"
+  )
+  target_link_libraries(${name}
+    GLST
+    utils
+  )
+  add_test(NAME ${name}
+    COMMAND ${name}
+    WORKING_DIRECTORY ${GLST_SOURCE_DIR}
+  )
+endfunction()
+
+glst_add_test(test_harness_selftest)
+
+# Three test cases of the self-test fail on purpose, so its exit code is 1. With
+# these two patterns CTest judges the run by its output instead. The run is good
+# when the harness counts exactly three failed test cases and when REQUIRE has
+# left its test case.
+set_tests_properties(test_harness_selftest PROPERTIES
+  PASS_REGULAR_EXPRESSION "6 test cases, 3 failed"
+  FAIL_REGULAR_EXPRESSION "REQUIRE did not leave the test case"
+)
+
+########################################################################
+########################################################################
+########################################################################
+########################################################################
+
 add_executable(full_example
   ${GLST_SOURCE_DIR}/test/full_example.cu
 )
